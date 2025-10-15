@@ -1,0 +1,368 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrishiDisha - Weather & Crop Recommendation</title>
+<link rel="icon" type="image/png" href="{% static 'weather/images/logo.png' %}">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Navbar */
+.navbar-custom {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+    padding: 10px 30px;
+}
+.navbar-custom .navbar-brand {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+.navbar-custom .navbar-brand img {
+    height: 40px;
+    margin-right: 10px;
+}
+.navbar-custom .nav-link {
+    color: #ddd !important;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+.navbar-custom .nav-link:hover {
+    color: #00ffb3 !important;
+}
+.navbar-custom .btn-outline-light {
+    margin-left: 10px;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+}
+
+/* Welcome Section */
+#welcome-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 70px auto 30px auto; /* below navbar and spacing */
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    border-radius: 20px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+}
+#welcome-section h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #00ffb3;
+}
+#welcome-section p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+#welcome-section .btn {
+    margin: 5px 10px;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 500;
+}
+
+
+/* Cards */
+.container-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 100px; /* space for navbar */
+}
+.card-section {
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+.card-section:hover {
+    transform: translateY(-5px);
+}
+.card-section h2, .card-section h3, .card-section p, .card-section label {
+    margin: 5px 0;
+    font-weight: 500;
+}
+
+/* Weather Icon */
+.weather-icon {
+    width: 120px;
+    margin-bottom: 10px;
+    animation: float 2s ease-in-out infinite;
+}
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Weather Info Boxes */
+.weather-info-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+.weather-box {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 15px 25px;
+    min-width: 120px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform 0.3s;
+}
+.weather-box:hover {
+    transform: scale(1.05);
+}
+.weather-box strong {
+    color: #00ffb3;
+    display: block;
+    font-size: 0.9rem;
+}
+.weather-box span {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+input.form-control {
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.result-list {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+.result-list li {
+    margin: 5px 0;
+}
+
+#error {
+    color: #ff6b6b;
+    margin-top: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px){
+    .container-cards { gap: 20px; }
+    .weather-icon { width: 100px; }
+    .weather-box { min-width: 100px; padding: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <a class="navbar-brand" href="#">
+        <img src="{% static 'weather/images/logo.png' %}" alt="Logo">
+        KrishiDisha
+    </a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#weather-card">Weather</a></li>
+            <li class="nav-item"><a class="nav-link" href="#crop-card">Crop Advisory</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+    </div>
+
+    <div class="d-flex ms-auto">
+        <button class="btn btn-outline-light">Profile</button>
+        <button class="btn btn-outline-light">Logout</button>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-cards">
+<!-- Welcome Section -->
+<div id="welcome-section" class="text-center">
+    <h2 id="greeting">Good Day, Farmer!</h2>
+    <p>Empowering farmers with real-time weather updates and crop recommendations for sustainable farming.</p>
+    <div class="d-flex justify-content-center flex-wrap mt-3">
+        <a href="#weather-card" class="btn btn-success mx-2 mb-2">Check Weather</a>
+        <a href="#crop-card" class="btn btn-outline-light mx-2 mb-2">Get Crop Advisory</a>
+    </div>
+</div>
+
+
+    <!-- Weather Card -->
+    <div class="card-section text-center" id="weather-card">
+        <h2 id="city">Fetching location...</h2>
+        <img id="icon" class="weather-icon" src="" alt="Weather icon" style="display:none;">
+        <h3 id="temp"></h3>
+        <p id="desc" class="mb-3"></p>
+
+        <!-- Horizontal Weather Boxes -->
+        <div class="weather-info-container">
+            <div class="weather-box">
+                <strong>Feels Like</strong>
+                <span id="feels_like"></span>°C
+            </div>
+            <div class="weather-box">
+                <strong>Humidity</strong>
+                <span id="humidity"></span>%
+            </div>
+            <div class="weather-box">
+                <strong>Pressure</strong>
+                <span id="pressure"></span> hPa
+            </div>
+            <div class="weather-box">
+                <strong>Wind</strong>
+                <span id="wind_speed"></span> m/s
+            </div>
+            <div class="weather-box">
+                <strong>Sunrise</strong>
+                <span id="sunrise"></span>
+            </div>
+            <div class="weather-box">
+                <strong>Sunset</strong>
+                <span id="sunset"></span>
+            </div>
+        </div>
+        <div id="error"></div>
+    </div>
+
+    <!-- Crop Recommendation Card -->
+    <div class="card-section" id="crop-card">
+        <h2 class="text-center mb-3">Crop Recommendation</h2>
+        <form method="POST" action="">
+            {% csrf_token %}
+            <div class="row mb-2">
+                <div class="col-md-6 mb-2">
+                    <label>N (Nitrogen)</label>
+                    <input type="number" step="0.1" name="N" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>P (Phosphorous)</label>
+                    <input type="number" step="0.1" name="P" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>K (Potassium)</label>
+                    <input type="number" step="0.1" name="K" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>pH</label>
+                    <input type="number" step="0.1" name="ph" class="form-control" required>
+                </div>
+                <div class="col-12 mb-2">
+                    <label>Location</label>
+                    <input type="text" name="location" class="form-control" placeholder="City" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success w-100 mt-2">Get Recommendations</button>
+        </form>
+
+        {% if recommended_crops %}
+        <hr>
+        <h4>Recommended Crops:</h4>
+        <ul class="result-list">
+            {% for crop in recommended_crops %}
+            <li>{{ crop }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Weather Script -->
+<script>
+const fallbackCoords = { lat: 28.6139, lon: 77.2090 }; // Delhi fallback
+
+async function fetchWeather(lat, lon) {
+    try {
+        const res = await fetch(`/krishidisha/api/weather/?lat=${lat}&lon=${lon}`);
+        const data = await res.json();
+        if(data.weather){
+            document.getElementById('city').innerText = data.weather.city || "Unknown";
+            document.getElementById('icon').src = `https://openweathermap.org/img/wn/${data.weather.icon}@2x.png`;
+            document.getElementById('icon').style.display = 'inline';
+            document.getElementById('temp').innerText = data.weather.temperature + '°C';
+            document.getElementById('desc').innerText = data.weather.weather;
+
+            document.getElementById('feels_like').innerText = data.weather.feels_like;
+            document.getElementById('humidity').innerText = data.weather.humidity;
+            document.getElementById('pressure').innerText = data.weather.pressure;
+            document.getElementById('wind_speed').innerText = data.weather.wind_speed;
+            document.getElementById('sunrise').innerText = data.weather.sunrise;
+            document.getElementById('sunset').innerText = data.weather.sunset;
+
+            document.getElementById('error').innerText = '';
+
+            const locInput = document.querySelector('input[name="location"]');
+            if(locInput && !locInput.value) locInput.value = data.weather.city;
+        } else {
+            document.getElementById('error').innerText = "Weather data not available 😕";
+        }
+    } catch(err){
+        console.error(err);
+        document.getElementById('error').innerText = "Unable to fetch weather 😕";
+    }
+}
+
+// Welcome Section Greeting
+function updateGreeting() {
+    const greetingEl = document.getElementById('greeting');
+    const hour = new Date().getHours();
+    if(hour >= 5 && hour < 12){
+        greetingEl.innerText = "Good Morning, Farmer!";
+    } else if(hour >= 12 && hour < 17){
+        greetingEl.innerText = "Good Afternoon, Farmer!";
+    } else {
+        greetingEl.innerText = "Good Evening, Farmer!";
+    }
+}
+updateGreeting();
+
+async function getLocationAndWeather() {
+    if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(
+            pos => fetchWeather(pos.coords.latitude, pos.coords.longitude),
+            () => fetchWeather(fallbackCoords.lat, fallbackCoords.lon),
+            { enableHighAccuracy:true, timeout:15000, maximumAge:0 }
+        );
+    } else fetchWeather(fallbackCoords.lat, fallbackCoords.lon);
+}
+
+getLocationAndWeather();
+setInterval(getLocationAndWeather, 60000);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
