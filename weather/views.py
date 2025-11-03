@@ -1,61 +1,92 @@
 from django.shortcuts import render
 from django.http import JsonResponse
+from .models import CropInfo
 import requests
 from datetime import datetime
 import pickle
 import numpy as np
 import os
 
-# Load the ML model (from project root)
-MODEL_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "crop_model.pkl")
-crop_model = pickle.load(open(MODEL_PATH, "rb"))
+# Root folder
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Crop recommendation model files
+MODEL_PATH = os.path.join(BASE_DIR, "crop_model.pkl")
+SCALER_PATH = os.path.join(BASE_DIR, "scaler.pkl")
+ENCODER_PATH = os.path.join(BASE_DIR, "label_encoder.pkl")
+
+# Safe loading of ML model, scaler, and label encoder
+crop_model, scaler, le = None, None, None
+try:
+    crop_model = pickle.load(open(MODEL_PATH, "rb"))
+    scaler = pickle.load(open(SCALER_PATH, "rb"))
+    le = pickle.load(open(ENCODER_PATH, "rb"))
+    print("✅ Crop model loaded successfully from root.")
+except FileNotFoundError:
+    print("⚠️ Model files not found in root. Run train_model.py first.")
+
+# Crop recommendation function
+def recommend_crop_ml(N, P, K, ph):
+    if crop_model is None:
+        return ["Model not trained yet."]
+    
+    features = np.array([[N, P, K, ph]])
+    features_scaled = scaler.transform(features)
+    probs = crop_model.predict_proba(features_scaled)[0]
+    threshold = 0.1
+    indices = np.where(probs >= threshold)[0]
+    if len(indices) == 0:
+        indices = np.argsort(probs)[::-1][:3]
+    crops = le.inverse_transform(indices[np.argsort(probs[indices])[::-1]])
+    return list(crops)
 
 # Home page
 def home(request):
+    # ✅ Restrict access to logged-in users only
+    if not request.user.is_authenticated:
+        return redirect('login_signup')
+
     recommended_crops = None
 
     if request.method == "POST":
         try:
-            # Get soil and location inputs
             N = float(request.POST.get("N", 0))
             P = float(request.POST.get("P", 0))
             K = float(request.POST.get("K", 0))
             ph = float(request.POST.get("ph", 7))
             location = request.POST.get("location", "Delhi")
 
-            # Fetch weather data
+            # Fetch real-time weather data
             temperature, humidity, rainfall = fetch_weather_data(location)
 
-            # Predict crops using ML model
-            recommended_crops = recommend_crop_ml(N, P, K, ph, temperature, humidity, rainfall)
+            # Predict recommended crops
+            recommended_crops = recommend_crop_ml(N, P, K, ph)
 
         except Exception as e:
             print("Error in recommendation:", e)
             recommended_crops = ["Error computing crops. Please try again"]
 
-    return render(request, 'weather/home.html', {'recommended_crops': recommended_crops})
+    # Render the main KrishiDisha page after login
+    return render(request, 'weather/home.html', {
+        'recommended_crops': recommended_crops,
+        'user': request.user,  
+    })
 
-# Fetch weather by location (for ML recommendation)
+# Fetch weather by city name
 def fetch_weather_data(location):
-    API_KEY = "bda81b00fe284efbd2b0fcb3a1e5cc30"  # Replace with your OpenWeatherMap API key
+    API_KEY = "bda81b00fe284efbd2b0fcb3a1e5cc30"
     try:
         url = f"http://api.openweathermap.org/data/2.5/weather?q={location}&appid={API_KEY}&units=metric"
         response = requests.get(url).json()
         temp = response['main']['temp']
         humidity = response['main']['humidity']
-        rainfall = response.get('rain', {}).get('1h', 0)  # rain in mm
+        rainfall = response.get('rain', {}).get('1h', 0)
         return temp, humidity, rainfall
     except Exception as e:
         print("Error fetching weather:", e)
-        return 25.0, 50.0, 0  # default values if API fails
+        return 25.0, 50.0, 0
 
-# ML-based crop recommendation
-def recommend_crop_ml(N, P, K, ph, temp, humidity, rainfall):
-    features = np.array([[N, P, K, temp, humidity, ph, rainfall]])
-    crop = crop_model.predict(features)
-    return [crop[0]]  # return as list for template
-
-# Fetch weather (for front-end display using GPS coordinates)
+# Fetch weather using GPS coordinates
 def fetch_weather(request):
     lat = request.GET.get('lat', None)
     lon = request.GET.get('lon', None)
@@ -89,13 +120,24 @@ def fetch_weather(request):
 
     return JsonResponse({'weather': weather})
 
-# Optional: Old rule-based crop recommendation (fallback if ML fails)
-def recommend_crop(N, P, K, ph, temp, humidity, rainfall):
+def crop_search(request):
+    query = request.GET.get("q", "")
     crops = []
-    if N > 50 and P > 30 and K > 40 and 6 <= ph <= 7 and 20 <= temp <= 35:
-        crops = ["Wheat", "Barley"]
-    elif N > 40 and P > 20 and K > 30:
-        crops = ["Rice", "Maize"]
+    selected_crop = None
+    resource_links = []
+
+    if query:
+        crops = CropInfo.objects.filter(name__icontains=query)
+        if crops.exists():
+            selected_crop = crops.first()
+            if selected_crop.resource_links:
+                resource_links = [link.strip() for link in selected_crop.resource_links.split(",")]
     else:
-        crops = ["Millets", "Legumes"]
-    return crops
+        crops = CropInfo.objects.all().order_by("name")
+
+    return render(request, "weather/home.html", {
+        "selected_crop": selected_crop,
+        "all_crops": crops,
+        "query": query,
+        "resource_links": resource_links,
+    })

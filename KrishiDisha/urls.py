@@ -1,10 +1,10 @@
 from django.contrib import admin
-from django.urls import path,include
-from weather import views
+from django.urls import path, include
+from django.shortcuts import redirect
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('krishidisha/', views.home, name='home'),
-    path('krishidisha/api/weather/', views.fetch_weather, name='fetch_weather'),
-    path('ai/', include('ai_search.urls')),
+    path('', lambda request: redirect('login_signup')),  # 👈 redirect root to login
+    path('accounts/', include('accounts.urls')),          # 👈 new accounts app
+    path('krishidisha/', include('weather.urls')),        # your main app
 ]

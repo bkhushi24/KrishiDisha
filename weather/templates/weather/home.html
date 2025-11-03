@@ -9,6 +9,7 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
+
 body {
     background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
     font-family: 'Poppins', sans-serif;
@@ -56,12 +57,34 @@ body {
     padding: 5px 15px;
     font-size: 0.9rem;
 }
+.navbar-toggler {
+    border: none;
+}
+
+/* Align profile buttons properly on mobile */
+@media (max-width: 992px) {
+    .navbar-collapse {
+        background: rgba(0,0,0,0.85);
+        padding: 15px;
+        border-radius: 15px;
+    }
+    .d-flex.ms-auto {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin-top: 10px;
+    }
+    .d-flex.ms-auto .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
 
 /* Welcome Section */
 #welcome-section {
     width: 100%;
     max-width: 900px;
-    margin: 70px auto 30px auto; /* below navbar and spacing */
+    margin: 20px auto 20px auto;
     background: rgba(0,0,0,0.7);
     color: #fff;
     border-radius: 20px;
@@ -69,6 +92,11 @@ body {
     text-align: center;
     box-shadow: 0 8px 25px rgba(0,0,0,0.5);
     backdrop-filter: blur(10px);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+#welcome-section:hover {
+    box-shadow: 0 0 25px rgba(0,255,179,0.4), 0 0 50px rgba(0,255,179,0.2);
+    transform: translateY(-4px);
 }
 #welcome-section h2 {
     font-size: 2rem;
@@ -85,16 +113,113 @@ body {
     padding: 10px 25px;
     font-weight: 500;
 }
+/* Tip of the Day */
+#tip-container {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 15px 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  border: 1px solid rgba(0, 255, 179, 0.2);
+  box-shadow: 0 0 15px rgba(0,255,179,0.15);
+  animation: fadeIn 1s ease;
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+#tip-container:hover {
+  box-shadow: 0 0 25px rgba(0,255,179,0.4), 0 0 50px rgba(0,255,179,0.2);
+  transform: translateY(-3px);
+}
+
+#daily-tip {
+  color: #00ffb3;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 
-/* Cards */
+/* Info Section */
+.info-section {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+.info-section:hover {
+    box-shadow: 0 0 25px rgba(0,255,179,0.3), 0 0 50px rgba(0,255,179,0.1);
+}
+.info-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  width: 100%;
+}
+.info-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.info-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(0,255,179,0.4), 0 0 50px rgba(0,255,179,0.2);
+  border-color: #00ffb3;
+}
+.info-card .icon {
+  font-size: 2.8rem;
+  color: #00ffb3;
+  margin-bottom: 15px;
+}
+.info-card h3 {
+  color: #00ffb3;
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+.info-card p {
+  color: #ddd;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.info-btn {
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 25px;
+  background: #00ffb3;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.info-btn:hover {
+  background: #00c785;
+  transform: scale(1.05);
+}
+
+/* Cards Section */
 .container-cards {
     display: flex;
     flex-direction: column;
     gap: 30px;
     width: 100%;
     max-width: 900px;
-    margin-top: 100px; /* space for navbar */
+    margin-top: 100px;
 }
 .card-section {
     background: rgba(0,0,0,0.7);
@@ -103,10 +228,11 @@ body {
     border-radius: 20px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.5);
     backdrop-filter: blur(10px);
-    transition: transform 0.3s ease;
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
 }
 .card-section:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(0,255,179,0.4), 0 0 50px rgba(0,255,179,0.2);
 }
 .card-section h2, .card-section h3, .card-section p, .card-section label {
     margin: 5px 0;
@@ -139,10 +265,11 @@ body {
     min-width: 120px;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s ease;
 }
 .weather-box:hover {
     transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0,255,179,0.4), 0 0 50px rgba(0,255,179,0.2);
 }
 .weather-box strong {
     color: #00ffb3;
@@ -154,11 +281,11 @@ body {
     font-weight: 500;
 }
 
+/* Inputs & Results */
 input.form-control {
     border-radius: 10px;
     padding: 8px;
 }
-
 .result-list {
     margin-top: 15px;
     padding-left: 20px;
@@ -166,7 +293,6 @@ input.form-control {
 .result-list li {
     margin: 5px 0;
 }
-
 #error {
     color: #ff6b6b;
     margin-top: 10px;
@@ -174,12 +300,112 @@ input.form-control {
     font-size: 0.95rem;
 }
 
+/* Responsive */
 @media (max-width: 768px){
     .container-cards { gap: 20px; }
     .weather-icon { width: 100px; }
     .weather-box { min-width: 100px; padding: 10px; }
+    .info-card { padding: 25px 20px; }
+    .info-card h3 { font-size: 1.2rem; }
+    .info-card p { font-size: 0.95rem; }
 }
+
+/* Footer */
+footer {
+    margin-top: 20px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    color: #ccc;
+    text-align: center;
+    padding: 20px 10px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0,255,179,0.2);
+    transition: box-shadow 0.4s ease;
+}
+footer:hover {
+    box-shadow: 0 0 25px rgba(0,255,179,0.3), 0 0 50px rgba(0,255,179,0.1);
+}
+footer a {
+    color: #00ffb3;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+.card-section { padding: 20px; }
+/* About Us Section */
+#about-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto 20px auto;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 20px;
+  padding: 50px 30px;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+#about-section:hover {
+  box-shadow: 0 0 25px rgba(0,255,179,0.4), 0 0 50px rgba(0,255,179,0.2);
+  transform: translateY(-5px);
+}
+
+#about-section h2 {
+  color: #00ffb3;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.about-intro {
+  font-size: 1.1rem;
+  color: #ddd;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+/* Cards inside About */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.about-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 25px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 25px rgba(0,255,179,0.3);
+  border-color: #00ffb3;
+}
+
+.about-card h3 {
+  color: #00ffb3;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  color: #ddd;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 </style>
+
 </head>
 <body>
 
@@ -198,27 +424,35 @@ input.form-control {
             <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
             <li class="nav-item"><a class="nav-link" href="#weather-card">Weather</a></li>
             <li class="nav-item"><a class="nav-link" href="#crop-card">Crop Advisory</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#crop-info-card">Crop Info</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about-section">About</a></li>
         </ul>
-    </div>
+        <div class="d-flex ms-auto">
+    <a href="{% url 'profile' %}" class="btn btn-outline-light mx-1">Profile</a>
+    <a href="{% url 'logout_user' %}" class="btn btn-outline-light mx-1">Logout</a>
+</div>
 
-    <div class="d-flex ms-auto">
-        <button class="btn btn-outline-light">Profile</button>
-        <button class="btn btn-outline-light">Logout</button>
     </div>
 </nav>
-
 <!-- Main Content -->
 <div class="container-cards">
+
 <!-- Welcome Section -->
 <div id="welcome-section" class="text-center">
-    <h2 id="greeting">Good Day, Farmer!</h2>
-    <p>Empowering farmers with real-time weather updates and crop recommendations for sustainable farming.</p>
-    <div class="d-flex justify-content-center flex-wrap mt-3">
-        <a href="#weather-card" class="btn btn-success mx-2 mb-2">Check Weather</a>
-        <a href="#crop-card" class="btn btn-outline-light mx-2 mb-2">Get Crop Advisory</a>
-    </div>
+  <h2 id="greeting">Good Day, Farmer!</h2>
+  <p>Empowering farmers with real-time weather updates and crop recommendations for sustainable farming.</p>
+  
+  <!-- 🌿 Tip of the Day Section -->
+  <div id="tip-container">
+    <p id="daily-tip"></p>
+  </div>
+
+  <div class="d-flex justify-content-center flex-wrap mt-3">
+    <a href="#weather-card" class="btn btn-success mx-2 mb-2">Check Weather</a>
+    <a href="#crop-card" class="btn btn-outline-light mx-2 mb-2">Get Crop Advisory</a>
+  </div>
 </div>
+
 
 
     <!-- Weather Card -->
@@ -258,47 +492,206 @@ input.form-control {
         <div id="error"></div>
     </div>
 
-    <!-- Crop Recommendation Card -->
-    <div class="card-section" id="crop-card">
-        <h2 class="text-center mb-3">Crop Recommendation</h2>
-        <form method="POST" action="">
-            {% csrf_token %}
-            <div class="row mb-2">
-                <div class="col-md-6 mb-2">
-                    <label>N (Nitrogen)</label>
-                    <input type="number" step="0.1" name="N" class="form-control" required>
-                </div>
-                <div class="col-md-6 mb-2">
-                    <label>P (Phosphorous)</label>
-                    <input type="number" step="0.1" name="P" class="form-control" required>
-                </div>
-                <div class="col-md-6 mb-2">
-                    <label>K (Potassium)</label>
-                    <input type="number" step="0.1" name="K" class="form-control" required>
-                </div>
-                <div class="col-md-6 mb-2">
-                    <label>pH</label>
-                    <input type="number" step="0.1" name="ph" class="form-control" required>
-                </div>
-                <div class="col-12 mb-2">
-                    <label>Location</label>
-                    <input type="text" name="location" class="form-control" placeholder="City" required>
-                </div>
-            </div>
-            <button type="submit" class="btn btn-success w-100 mt-2">Get Recommendations</button>
-        </form>
+   <!-- About KrishiDisha Section -->
+<section class="info-section">
+  <div class="info-container">
 
-        {% if recommended_crops %}
-        <hr>
-        <h4>Recommended Crops:</h4>
-        <ul class="result-list">
-            {% for crop in recommended_crops %}
-            <li>{{ crop }}</li>
-            {% endfor %}
-        </ul>
-        {% endif %}
+    <!-- Card 1 -->
+    <div class="info-card">
+      <div class="icon">🌾</div>
+      <h3>What is KrishiDisha?</h3>
+      <p>Your smart farming companion that blends soil, weather, and crop insights to guide farmers toward better yield and sustainable agriculture.</p>
+      <a href="#about-section" class="info-btn">Learn More</a>
     </div>
+
+    <!-- Card 2 -->
+    <div class="info-card">
+      <div class="icon">🌱</div>
+      <h3>Soil-Based Crop Recommendation</h3>
+      <p>Enter your soil and regional data to get instant, science-backed crop suggestions — perfectly suited for your land and local conditions.</p>
+      <a href="#crop-card" class="info-btn">Try Now</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="info-card">
+      <div class="icon">🌾</div>
+      <h3>Get Detailed Crop Information</h3>
+      <p>Discover ideal soil types, fertilizer requirements, weather conditions, and harvesting tips for every crop — all in one place.</p>
+      <a href="#crop-info-card" class="info-btn">Explore Crops</a>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Crop Recommendation Card -->
+   <div class="card-section" id="crop-card">
+    <h2 class="text-center mb-3">Crop Recommendation</h2>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <div class="row mb-2">
+            <div class="col-md-6 mb-2">
+                <label>N (Nitrogen)</label>
+                <input type="number" step="0.1" name="N" class="form-control" required
+                       value="{{ request.POST.N|default_if_none:'' }}">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label>P (Phosphorous)</label>
+                <input type="number" step="0.1" name="P" class="form-control" required
+                       value="{{ request.POST.P|default_if_none:'' }}">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label>K (Potassium)</label>
+                <input type="number" step="0.1" name="K" class="form-control" required
+                       value="{{ request.POST.K|default_if_none:'' }}">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label>pH</label>
+                <input type="number" step="0.1" name="ph" class="form-control" required
+                       value="{{ request.POST.ph|default_if_none:'' }}">
+            </div>
+            <div class="col-12 mb-2">
+                <label>Location</label>
+                <input type="text" name="location" class="form-control" placeholder="City" required
+                       value="{{ request.POST.location|default_if_none:'' }}">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success w-100 mt-2">Get Recommendations</button>
+    </form>
+
+    {% if recommended_crops %}
+    <hr>
+    <h4>Recommended Crops:</h4>
+    <ul class="result-list">
+        {% for crop in recommended_crops %}
+        <li>{{ crop }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
 </div>
+ <!-- Crop Information -->
+  <div class="card-section" id="crop-info-card">
+    <h2 class="text-center mb-4">🌱 Crop Information</h2>
+
+    <form method="GET" action="{% url 'crop_search' %}">
+      <div class="input-group mb-3">
+        <input type="text" name="q" class="form-control form-control-lg" placeholder="🔍 Enter crop name..." value="{{ query|default_if_none:'' }}">
+        <button class="btn btn-success px-4">Search</button>
+      </div>
+      {% if all_crops %}
+      <select name="q" class="form-select form-select-lg" onchange="this.form.submit()">
+        <option value="">-- Select Crop --</option>
+        {% for crop in all_crops %}
+        <option value="{{ crop.name }}" {% if crop.name|lower == query|lower %}selected{% endif %}>{{ crop.name }}</option>
+        {% endfor %}
+      </select>
+      {% endif %}
+    </form>
+
+    {% if selected_crop %}
+    <hr class="my-4" style="border-color:rgba(255,255,255,0.3)">
+    <h3 class="text-center" style="color:#00ffb3;">{{ selected_crop.name }}</h3>
+
+    <div class="row g-4 mt-3">
+      <div class="col-md-6">
+        <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.05);">
+          <h5 class="section-subtitle">🌿 Crop Info</h5>
+          <p><strong>Varieties:</strong> {{ selected_crop.recommended_varieties }}</p>
+          <p><strong>Planting Season:</strong> {{ selected_crop.planting_season }}</p>
+          <p><strong>Harvesting Season:</strong> {{ selected_crop.harvesting_season }}</p>
+          <p><strong>Growth Duration:</strong> {{ selected_crop.growth_duration }}</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.05);">
+          <h5 class="section-subtitle">🌾 Soil & Nutrients</h5>
+          <p><strong>Soil Type:</strong> {{ selected_crop.soil_type }}</p>
+          <p><strong>NPK Levels:</strong> {{ selected_crop.npk_levels }}</p>
+          <p><strong>pH Range:</strong> {{ selected_crop.ph_range }}</p>
+          <p><strong>Fertilizer Schedule:</strong> {{ selected_crop.fertilizer_schedule }}</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.05);">
+          <h5 class="section-subtitle">💧 Weather & Irrigation</h5>
+          <p><strong>Irrigation Method:</strong> {{ selected_crop.irrigation_method }}</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.05);">
+          <h5 class="section-subtitle">🐛 Pest & Disease</h5>
+          <p><strong>Common Pests:</strong> {{ selected_crop.common_pests }}</p>
+          <p><strong>Preventive Measures:</strong> {{ selected_crop.preventive_measures }}</p>
+          <p><strong>Treatment:</strong> {{ selected_crop.treatment_methods }}</p>
+          {% if resource_links %}
+            <p><strong>Resources:</strong></p>
+            {% for link in resource_links %}
+              <a href="{{ link }}" target="_blank" class="text-info d-block">{{ link }}</a>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.05);">
+          <h5 class="section-subtitle">💰 Market Info</h5>
+          <p><strong>Price:</strong> {{ selected_crop.market_price }}</p>
+          <p><strong>Selling Tips:</strong> {{ selected_crop.selling_tips }}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+<!-- About Us Section -->
+<section id="about-section" class="text-center">
+  <h2>About KrishiDisha</h2>
+  <p class="about-intro">
+    KrishiDisha is a digital initiative designed to guide farmers towards smarter and more sustainable agriculture.  
+    By combining technology with local wisdom, we empower farmers to make data-driven decisions for better yields and healthier soil.
+  </p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>🌾 Our Mission</h3>
+      <p>
+        To provide every farmer with accessible tools that simplify crop selection, monitor weather conditions,  
+        and enhance productivity — helping build a sustainable and prosperous agricultural ecosystem.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>🌤️ What We Do</h3>
+      <p>
+        We offer soil-based crop recommendations, real-time weather insights, and knowledge resources  
+        to help farmers make informed decisions — from seed to harvest.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>🤝 Our Vision</h3>
+      <p>
+        To transform agriculture through innovation, awareness, and collaboration — empowering every farmer  
+        to grow smarter, greener, and more efficiently with the power of technology.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <h3>🌱 Our Promise</h3>
+      <p>
+        We stand by every farmer — ensuring that knowledge, innovation, and opportunity reach even  
+        the most remote fields, lighting the path to a better tomorrow for Indian agriculture.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+</div>
+
+<footer>
+    © 2025 KrishiDisha | Built for Smarter Farming 🌿 <br>
+    <a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">Contact</a>
+</footer>
 
 <!-- Weather Script -->
 <script>
@@ -337,17 +730,36 @@ async function fetchWeather(lat, lon) {
 
 // Welcome Section Greeting
 function updateGreeting() {
-    const greetingEl = document.getElementById('greeting');
-    const hour = new Date().getHours();
-    if(hour >= 5 && hour < 12){
-        greetingEl.innerText = "Good Morning, Farmer!";
-    } else if(hour >= 12 && hour < 17){
-        greetingEl.innerText = "Good Afternoon, Farmer!";
-    } else {
-        greetingEl.innerText = "Good Evening, Farmer!";
-    }
+  const greetingEl = document.getElementById('greeting');
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) {
+    greetingEl.innerText = "Good Morning, Farmer!";
+  } else if (hour >= 12 && hour < 17) {
+    greetingEl.innerText = "Good Afternoon, Farmer!";
+  } else {
+    greetingEl.innerText = "Good Evening, Farmer!";
+  }
 }
 updateGreeting();
+
+// 🌿 Tip of the Day - Random Quote Generator
+const tips = [
+  "“A farmer is a magician who produces money from the mud.” 🌱",
+  "“The best fertilizer for the soil is the farmer’s own footsteps.” 👣",
+  "“Don’t judge each day by the harvest you reap but by the seeds you plant.” 🌾",
+  "“When tillage begins, other arts follow. The farmers are the founders of civilization.” 🏛️",
+  "“To forget how to dig the earth and tend the soil is to forget ourselves.” 🌍",
+  "“Farming is not just a job—it’s a way of living with the land.” 💚",
+  "“The soil is the great connector of lives, the healer, and the restorer.” 🌿",
+  "“Good crops come from good soil—and good care.” 🌤️",
+  "“Sow with hope, nurture with love, and harvest with pride.” 🌻",
+  "“Rain or shine, a farmer’s spirit always grows.” ☀️🌧️"
+];
+
+// Pick a random tip each refresh
+const randomTip = tips[Math.floor(Math.random() * tips.length)];
+document.getElementById("daily-tip").innerText = randomTip;
+
 
 async function getLocationAndWeather() {
     if(navigator.geolocation){
